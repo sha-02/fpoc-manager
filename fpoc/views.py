@@ -55,9 +55,11 @@ def bootstrap(request: WSGIRequest, **kwargs) -> HttpResponse:
     for phy_name, fortigate in fortigates.items():
         fortigate.template_filename = request.POST.get('targetedFOSversion') + '.conf'  # e.g. '6.4.6.conf'
 
+        poc.mgmt.vrfid = 0    # mgmt in VRF 0
+
         fortigate.template_context = {
             'name': phy_name,
-            'mgmt': poc.devices[phy_name].mgmt,
+            'mgmt': fortigate.mgmt,
             'fortimanager': bool(request.POST.get('fortimanager', False)),  # True or False
             'fmg_sn': request.POST.get('fmg_sn'),
             'corporate_summary': request.POST.get('corporate_summary'),  # 'rfc1918', 'net10'
@@ -68,17 +70,17 @@ def bootstrap(request: WSGIRequest, **kwargs) -> HttpResponse:
         else:
             fortigate.template_context['WAN_underlays'] = False
 
-        if request.POST.get('HA') == 'FGCP':
-            fortigate.HA = FortiGate_HA(mode=FortiGate_HA.Modes.FGCP, group_id=1, group_name=phy_name,
-                                     hbdev=[('port6', 0)], sessyncdev=['port6'],
-                                     monitordev=['port1', 'port2', 'port5'], priority=128)
-            if phy_name in ('FGT-A_sec', 'FGT-B_sec', 'FGT-C_sec', 'FGT-D_sec'):
-                fortigate.HA.role = FortiGate_HA.Roles.SECONDARY
-            else:
-                fortigate.HA.role = FortiGate_HA.Roles.PRIMARY
+        # if request.POST.get('HA') == 'FGCP':
+        #     fortigate.HA = FortiGate_HA(mode=FortiGate_HA.Modes.FGCP, group_id=1, group_name=phy_name,
+        #                              hbdev=[('port6', 0)], sessyncdev=['port6'],
+        #                              monitordev=['port1', 'port2', 'port5'], priority=128)
+        #     if phy_name in ('FGT-A_sec', 'FGT-B_sec', 'FGT-C_sec', 'FGT-D_sec'):
+        #         fortigate.HA.role = FortiGate_HA.Roles.SECONDARY
+        #     else:
+        #         fortigate.HA.role = FortiGate_HA.Roles.PRIMARY
 
     # Render and deploy the configs
-    return fpoc.start(poc, fortigates)
+    return fpoc.deploy.start(poc, fortigates)
 
 
 def upgrade(request: WSGIRequest, **kwargs) -> HttpResponse:

@@ -69,15 +69,15 @@
         </fieldset>
 
         <hr>
-        <input type="checkbox" name="WAN_underlays"> WAN underlays
-        HA <select name="HA">
-            <option value="standalone" selected>standalone</option>
-            <option value="FGCP">FGCP</option>
-        </select>
+<!--        HA <select name="HA">-->
+<!--            <option value="standalone" selected>standalone</option>-->
+<!--            <option value="FGCP">FGCP</option>-->
+<!--        </select>-->
 
         {% if studio_instances %}<button type="submit" class="btn btn-warning btn-sm" title="Power on the selected devices" formaction="{% url 'sdwan:poweron' %}">Power-On Devices</button>{% endif %}
         <button type="submit" class="btn btn-warning btn-sm" title="Upgrade/Downgrade FortiGates" formaction="{% url 'sdwan:upgrade' %}">Upgrade FortiGates</button>
 <!--        <button type="submit" class="btn btn-info btn-sm" title="Deploy bootstrap configuration" formaction="{% url 'sdwan:bootstrap' %}" >Deploy Bootstrap Config to FortiGates</button>-->
+        <input type="checkbox" name="WAN_underlays"> WAN underlays
         <button type="submit" class="btn btn-info btn-sm" title="Deploy bootstrap configuration" formaction="bootstrap/" >Deploy Bootstrap Config to FortiGates</button>
 
         <br><input type="checkbox" name="fortimanager"> FortiManager S/N <input type="text" name="fmg_sn" maxlength="16" size="16">
