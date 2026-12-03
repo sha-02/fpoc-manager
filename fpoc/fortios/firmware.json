@@ -11,6 +11,10 @@
     "build": "0167",
     "trailername": "-v8.0.0.F-build0167-FORTINET.out"
   },
+  "7.6.9": {
+    "build": "3752",
+    "trailername": "-v7.6.9.M-build3752-FORTINET.out"
+  },
   "7.6.8": {
     "build": "3744",
     "trailername": "-v7.6.8.M-build3744-FORTINET.out"
